@@ -2,6 +2,16 @@
 
 原生 Android（Kotlin + Material 3 清爽云盘蓝）本地与多协议云存储文件管理 + 定时差分备份应用，可直接用 Android Studio 打开并一键编译运行。
 
+## 界面预览
+
+> 以下截图由 Android Layoutlib（Paparazzi）基于项目真实布局、主题与 Adapter 资源渲染，并填入演示数据生成。
+
+| 存储首页（浅色） | 存储首页（深色） | 文件浏览器 |
+| :---: | :---: | :---: |
+| ![存储首页浅色](screenshots/home_light.png) | ![存储首页深色](screenshots/home_dark.png) | ![文件浏览器](screenshots/file_browser.png) |
+| **远端存储列表** | **备份中心** | **添加远端存储** |
+| ![远端存储列表](screenshots/remote_list.png) | ![备份中心](screenshots/backup_center.png) | ![添加远端存储](screenshots/add_remote.png) |
+
 ## 核心功能
 
 - **Material 3 清爽蓝 UI 与全屏沉浸式体验**：支持浅色/深色主题无白边切换、本机存储容量仪表卡、列表 / 3 列宫格视图切换、圆角缩略图、内嵌实时搜索、胶囊面包屑与权限健康自检卡片。
