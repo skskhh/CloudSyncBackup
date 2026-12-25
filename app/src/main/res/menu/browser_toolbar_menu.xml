@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_search"
+        android:title="搜索"
+        android:icon="@drawable/ic_search"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_toggle_view"
+        android:title="切换宫格/列表"
+        android:icon="@drawable/ic_grid"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_sort"
+        android:title="排序"
+        android:icon="@drawable/ic_sort"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_new"
+        android:title="新建"
+        android:icon="@drawable/ic_add"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_refresh"
+        android:title="刷新"
+        android:icon="@drawable/ic_refresh"
+        app:showAsAction="always" />
+</menu>

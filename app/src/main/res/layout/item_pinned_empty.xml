@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="@drawable/bg_card"
+    android:padding="22dp">
+
+    <ImageView
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:background="@drawable/bg_pill_inactive"
+        android:padding="8dp"
+        android:src="@drawable/ic_bookmark"
+        app:tint="@color/text_secondary" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="还没有固定的文件夹"
+        android:textColor="@color/text_primary"
+        android:textSize="14.5sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:gravity="center"
+        android:lineSpacingExtra="2dp"
+        android:text="在文件浏览中长按选中文件夹 → 更多 → 固定到首页，\n或点右上角菜单将当前目录固定到这里直达"
+        android:textColor="@color/text_secondary"
+        android:textSize="12sp" />
+</LinearLayout>

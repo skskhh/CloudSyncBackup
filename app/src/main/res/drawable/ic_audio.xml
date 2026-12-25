@@ -1,0 +1,8 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="@color/icon_audio_bg" android:pathData="M6,2 L18,2 A4,4 0 0,1 22,6 L22,18 A4,4 0 0,1 18,22 L6,22 A4,4 0 0,1 2,18 L2,6 A4,4 0 0,1 6,2 Z"/>
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.12" android:pathData="M6,2 L18,2 A4,4 0 0,1 22,6 L22,11 L2,11 L2,6 A4,4 0 0,1 6,2 Z"/>
+    <!-- Rounded music note -->
+    <path android:fillColor="#FFFFFF" android:pathData="M12.5,4 L12.5,13.9 C11.98,13.61 11.38,13.4 10.7,13.4 C8.79,13.4 7.2,14.99 7.2,16.9 C7.2,18.81 8.79,20.4 10.7,20.4 C12.61,20.4 14.2,18.81 14.2,16.9 L14.2,8.3 L17.5,8.3 L17.5,4 Z"/>
+</vector>

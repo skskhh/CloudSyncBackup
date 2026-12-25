@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_light">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/topbar_bg"
+        android:title="新建备份计划"
+        app:navigationIcon="@drawable/ic_back"
+        app:navigationIconTint="@color/text_primary"
+        app:titleTextColor="@color/text_primary"/>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/divider"/>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollForm"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Form card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_card"
+                android:padding="16dp"
+                android:layout_marginBottom="24dp">
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="备份任务备注名称" android:textStyle="bold" android:textSize="14sp" android:textColor="@color/text_primary"/>
+
+                <EditText
+                    android:id="@+id/editTaskName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_input"
+                    android:padding="14dp"
+                    android:hint="如：每日工作相册同步、服务器备份"
+                    android:textSize="14sp"
+                    android:textColorHint="@color/text_secondary"
+                    android:inputType="text"/>
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="选择备份方向模式" android:textStyle="bold" android:textSize="14sp" android:textColor="@color/text_primary"
+                    android:layout_marginTop="20dp"/>
+
+                <RadioGroup
+                    android:id="@+id/radioDirection"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp">
+
+                    <include layout="@layout/item_direction_option" android:id="@+id/optSyncLocalToRemote"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"/>
+                    <include layout="@layout/item_direction_option" android:id="@+id/optSyncRemoteToLocal"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"/>
+                    <include layout="@layout/item_direction_option" android:id="@+id/optCopyLocalToRemote"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"/>
+                    <include layout="@layout/item_direction_option" android:id="@+id/optCopyRemoteToLocal"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"/>
+                </RadioGroup>
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="本地备份路径" android:textStyle="bold" android:textSize="14sp" android:textColor="@color/text_primary"
+                    android:layout_marginTop="20dp"/>
+
+                <LinearLayout
+                    android:id="@+id/rowLocalPath"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:background="@drawable/bg_input"
+                    android:padding="14dp"
+                    android:layout_marginTop="8dp">
+                    <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_folder" app:tint="@color/text_secondary"/>
+                    <TextView android:id="@+id/txtLocalPath" android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:layout_marginStart="10dp"
+                        android:text="点击选择本地文件夹目录..." android:textColor="@color/text_secondary" android:textSize="13sp"/>
+                    <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_open_as" app:tint="@color/text_secondary"/>
+                </LinearLayout>
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="远端备份路径（云存储目录）" android:textStyle="bold" android:textSize="14sp" android:textColor="@color/text_primary"
+                    android:layout_marginTop="20dp"/>
+
+                <LinearLayout
+                    android:id="@+id/rowRemotePath"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:background="@drawable/bg_input"
+                    android:padding="14dp"
+                    android:layout_marginTop="8dp">
+                    <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_cloud" app:tint="@color/text_secondary"/>
+                    <TextView android:id="@+id/txtRemotePath" android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:layout_marginStart="10dp"
+                        android:text="点击选择远端存储设备与目录..." android:textColor="@color/text_secondary" android:textSize="13sp"/>
+                    <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_open_as" app:tint="@color/text_secondary"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="20dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="备份时间选择" android:textStyle="bold" android:textSize="14sp" android:textColor="@color/text_primary"/>
+                        <LinearLayout
+                            android:id="@+id/rowTime"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:background="@drawable/bg_input"
+                            android:padding="14dp"
+                            android:layout_marginTop="8dp">
+                            <TextView android:id="@+id/txtTime" android:layout_width="0dp" android:layout_height="wrap_content"
+                                android:layout_weight="1" android:text="02:00" android:textSize="14sp" android:textColor="@color/text_primary"/>
+                            <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_clock"/>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="12dp"
+                        android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="网络环境约束" android:textStyle="bold" android:textSize="14sp" android:textColor="@color/text_primary"/>
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="8dp">
+                            <TextView
+                                android:id="@+id/btnWifiOnly"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:padding="12dp"
+                                android:text="仅 Wi-Fi"
+                                android:textSize="12sp"
+                                android:textColor="@color/primary"
+                                android:background="@drawable/bg_pill_active"/>
+                            <TextView
+                                android:id="@+id/btnAnyNetwork"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:layout_marginStart="8dp"
+                                android:gravity="center"
+                                android:padding="12dp"
+                                android:text="任何网络"
+                                android:textSize="12sp"
+                                android:textColor="@color/text_secondary"
+                                android:background="@drawable/bg_pill_inactive"/>
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="重复星期周期" android:textStyle="bold" android:textSize="14sp" android:textColor="@color/text_primary"
+                    android:layout_marginTop="20dp"/>
+
+                <LinearLayout
+                    android:id="@+id/rowWeekdays"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="10dp"/>
+
+                <TextView
+                    android:id="@+id/btnSaveTask"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="22dp"
+                    android:background="@drawable/bg_button_primary"
+                    android:gravity="center"
+                    android:padding="14dp"
+                    android:text="保存备份计划并激活调度"
+                    android:textColor="@color/white"
+                    android:textStyle="bold"/>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:visibility="gone"/>
+
+</FrameLayout>

@@ -1,0 +1,12 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <!-- Rounded card -->
+    <path android:fillColor="@color/icon_image_bg" android:pathData="M6,2 L18,2 A4,4 0 0,1 22,6 L22,18 A4,4 0 0,1 18,22 L6,22 A4,4 0 0,1 2,18 L2,6 A4,4 0 0,1 6,2 Z"/>
+    <!-- Soft top highlight for gentle depth -->
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.12" android:pathData="M6,2 L18,2 A4,4 0 0,1 22,6 L22,11 L2,11 L2,6 A4,4 0 0,1 6,2 Z"/>
+    <!-- Sun -->
+    <path android:fillColor="#FFFFFF" android:pathData="M8.2,9.4 m-1.7,0 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0"/>
+    <!-- Minimal mountain range -->
+    <path android:fillColor="#FFFFFF" android:pathData="M5,17 L9.5,10.5 L12.2,13.6 L15.2,9 L19.5,17 Z"/>
+</vector>

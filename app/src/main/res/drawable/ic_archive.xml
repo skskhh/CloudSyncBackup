@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="@color/icon_archive_bg" android:pathData="M6,2 L18,2 A4,4 0 0,1 22,6 L22,18 A4,4 0 0,1 18,22 L6,22 A4,4 0 0,1 2,18 L2,6 A4,4 0 0,1 6,2 Z"/>
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.12" android:pathData="M6,2 L18,2 A4,4 0 0,1 22,6 L22,11 L2,11 L2,6 A4,4 0 0,1 6,2 Z"/>
+    <!-- Three stacked "books" (WinRAR-style), sized to fill most of the card instead of
+         sitting small in the middle of a lot of empty background. -->
+    <path android:fillColor="@color/icon_archive_book_red" android:pathData="M3.5,14.3 L20.5,14.3 L20.5,19 L3.5,19 Z"/>
+    <path android:fillColor="@color/icon_archive_book_green" android:pathData="M4.3,10 L19.7,10 L19.7,14.3 L4.3,14.3 Z"/>
+    <path android:fillColor="@color/icon_archive_book_blue" android:pathData="M5.1,5.7 L18.9,5.7 L18.9,10 L5.1,10 Z"/>
+    <!-- Subtle spine shadow along the bottom edge of each book, for a touch of depth -->
+    <path android:fillColor="#000000" android:fillAlpha="0.16" android:pathData="M3.5,17.6 L20.5,17.6 L20.5,19 L3.5,19 Z"/>
+    <path android:fillColor="#000000" android:fillAlpha="0.16" android:pathData="M4.3,13.1 L19.7,13.1 L19.7,14.3 L4.3,14.3 Z"/>
+    <path android:fillColor="#000000" android:fillAlpha="0.16" android:pathData="M5.1,8.8 L18.9,8.8 L18.9,10 L5.1,10 Z"/>
+    <!-- Binding strap + buckle running across the whole stack -->
+    <path android:fillColor="#000000" android:fillAlpha="0.45" android:pathData="M10.3,4.6 L13.3,4.6 L13.3,19.6 L10.3,19.6 Z"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="0.9" android:fillColor="#00000000" android:pathData="M10,10.8 L13.6,10.8 L13.6,13.3 L10,13.3 Z"/>
+</vector>

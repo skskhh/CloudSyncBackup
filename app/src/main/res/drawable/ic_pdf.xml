@@ -1,0 +1,19 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="@color/icon_pdf_bg" android:pathData="M6,2 L18,2 A4,4 0 0,1 22,6 L22,18 A4,4 0 0,1 18,22 L6,22 A4,4 0 0,1 2,18 L2,6 A4,4 0 0,1 6,2 Z"/>
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.12" android:pathData="M6,2 L18,2 A4,4 0 0,1 22,6 L22,11 L2,11 L2,6 A4,4 0 0,1 6,2 Z"/>
+    <!-- Bold blocky "PDF" monogram -->
+    <path android:fillColor="#FFFFFF" android:pathData="
+        M4.4,8 L5.9,8 L5.9,17 L4.4,17 Z
+        M4.4,8 L8.2,8 L8.2,9.3 L4.4,9.3 Z
+        M6.8,8 L8.2,8 L8.2,12.4 L6.8,12.4 Z
+        M4.4,11.1 L8.2,11.1 L8.2,12.4 L4.4,12.4 Z
+        M9.3,8 L10.8,8 L10.8,17 L9.3,17 Z
+        M9.3,8 L13,8 L13,9.3 L9.3,9.3 Z
+        M9.3,15.7 L13,15.7 L13,17 L9.3,17 Z
+        M11.7,9.3 L13,9.3 L13,15.7 L11.7,15.7 Z
+        M14.2,8 L15.7,8 L15.7,17 L14.2,17 Z
+        M14.2,8 L18,8 L18,9.3 L14.2,9.3 Z
+        M14.2,11.7 L17.2,11.7 L17.2,13 L14.2,13 Z"/>
+</vector>

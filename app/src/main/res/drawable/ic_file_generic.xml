@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <!-- Plain light page with a folded corner: signals "no associated app / raw data",
+         deliberately left uncolored so it never reads as a recognized file type. -->
+    <path
+        android:strokeColor="@color/icon_unknown_border"
+        android:strokeWidth="1"
+        android:fillColor="@color/icon_unknown_bg"
+        android:pathData="M6,2 C4.9,2 4,2.9 4,4 L4,20 C4,21.1 4.9,22 6,22 L18,22 C19.1,22 20,21.1 20,20 L20,8 L14,2 Z"/>
+    <!-- Folded flap -->
+    <path android:fillColor="@color/icon_unknown_border" android:pathData="M13,3.2 L18.8,9 L13.8,9 C13.36,9 13,8.64 13,8.2 Z"/>
+</vector>

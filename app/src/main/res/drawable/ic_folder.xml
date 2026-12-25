@@ -1,0 +1,8 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <!-- Back tab, darker yellow — sits behind the body's top edge like a real folder's tab. -->
+    <path android:fillColor="@color/folder_yellow_dark" android:pathData="M2,6 C2,4.9 2.9,4 4,4 L10,4 L13,7 L13,8 L2,8 Z"/>
+    <!-- Front body, lighter yellow. -->
+    <path android:fillColor="@color/folder_yellow" android:pathData="M2,8 L22,8 L22,18 C22,19.1 21.1,20 20,20 L4,20 C2.9,20 2,19.1 2,18 Z"/>
+</vector>
