@@ -1,0 +1,109 @@
+name: Build and Release APK
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing git tag to build and release (e.g. v2.3)'
+        required: true
+        default: 'v2.3'
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Determine tag
+        id: meta
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ inputs.tag }}"
+          else
+            TAG="${GITHUB_REF_NAME}"
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.meta.outputs.tag }}
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build release APK
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleRelease --no-daemon
+
+      - name: Prepare APK and checksum
+        id: apk
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          APK_NAME="CloudSyncBackup-${TAG}.apk"
+          cp app/build/outputs/apk/release/app-release.apk "${APK_NAME}"
+          SHA256="$(sha256sum "${APK_NAME}" | awk '{print $1}')"
+          SIZE_BYTES="$(stat -c%s "${APK_NAME}")"
+          SIZE_MB="$(awk "BEGIN {printf \"%.2f\", ${SIZE_BYTES}/1048576}")"
+          echo "name=${APK_NAME}" >> "$GITHUB_OUTPUT"
+          echo "sha256=${SHA256}" >> "$GITHUB_OUTPUT"
+          echo "size_mb=${SIZE_MB}" >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          APK_NAME: ${{ steps.apk.outputs.name }}
+          SHA256: ${{ steps.apk.outputs.sha256 }}
+          SIZE_MB: ${{ steps.apk.outputs.size_mb }}
+        run: |
+          python3 - <<'PY'
+          import os
+          tag = os.environ["TAG"]
+          apk = os.environ["APK_NAME"]
+          sha = os.environ["SHA256"]
+          size = os.environ["SIZE_MB"]
+          notes = f"""## CloudSyncBackup {tag}
+
+          原生 Android（Kotlin + Material 3）本地与多协议云存储文件管理 + 定时差分备份应用。
+
+          ### 下载说明
+          - **安装包**：`{apk}`（{size} MB）
+          - **包名**：`com.cloudsync.backup`
+          - **系统要求**：Android 8.0（`minSdk 26`）及以上，`targetSdk 34`
+          - **SHA-256**：`{sha}`
+
+          > 说明：本 Release 包使用项目默认配置的 debug 签名构建（`isMinifyEnabled = false`），可直接安装体验；若后续更换为其他环境或正式签名证书，需先卸载旧版本再安装。
+
+          ### 主要功能
+          - 本地文件管理（列表/宫格、多选操作、内嵌搜索、压缩与多种格式解压）
+          - 多协议远端存储：**SFTP**（密码/私钥 + TOFU 指纹校验）、**WebDAV**（流式分块上传）、**S3 / MinIO**（Path-Style / Virtual-Hosted）
+          - 按连接可配置的远端持久化预览缓存与缩略图缓存
+          - 内置文本编辑、图片/PDF/压缩包查看与音视频播放器
+          - 定时增量复制 / 单向镜像同步备份（AlarmManager + WorkManager）
+          - Android Keystore (`AES-256-GCM`) 加密存储远端凭据
+          """
+          import textwrap
+          with open("release_notes.md", "w", encoding="utf-8") as f:
+              f.write(textwrap.dedent(notes).lstrip())
+          PY
+
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" "${APK_NAME}" --clobber
+            gh release edit "${TAG}" --title "CloudSyncBackup ${TAG}" --notes-file release_notes.md
+          else
+            gh release create "${TAG}" "${APK_NAME}" --title "CloudSyncBackup ${TAG}" --notes-file release_notes.md
+          fi
