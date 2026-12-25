@@ -1,4 +1,4 @@
-# 多源云备份中心 CloudSyncBackup (v2.0)
+# 多源云备份中心 CloudSyncBackup (v2.3)
 
 原生 Android（Kotlin + Material 3 清爽云盘蓝）本地与多协议云存储文件管理 + 定时差分备份应用，可直接用 Android Studio 打开并一键编译运行。
 
